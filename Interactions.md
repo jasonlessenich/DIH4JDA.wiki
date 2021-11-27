@@ -117,3 +117,9 @@ soonTM
 
 ## Selection Menus
 soonTM
+
+# Context Menu Interactions
+On hold until JDA releases support for Context Menus.
+
+# Modal/Form Interactions
+On hold until JDA releases support for Modal/Forms.
