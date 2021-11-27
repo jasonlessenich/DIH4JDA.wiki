@@ -1,7 +1,7 @@
 # Slash Commands
 
 ## Commands
-DIH4JDA makes it quite easy to create Slash Commands. 
+DIH4JDA makes it quite easy to create Slash Commands.  
 Just let your class extend the `SlashCommand` class and if your command should run code on execution, implement `ISlashCommand`.  
 Everything about the Command itself, like `CommandData` and `CommandPrivilege[]`'s, should be set in the constructor. 
 
