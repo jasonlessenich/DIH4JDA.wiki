@@ -1,8 +1,8 @@
 # Slash Commands
 
 ## Commands
-Creating slash commands is really easy.  
-Just let your class extend the `SlashCommand` class and, if your command should run code on execution, implement `ISlashCommand`.  
+Creating Slash Commands is easy.  
+Just let your class extend the `SlashCommand` class and if your command should run code on execution, implement `ISlashCommand`.  
 Everything about the Command itself, like `CommandData` and `CommandPrivilege[]`'s, should be set in the constructor. 
 
 ```java
@@ -20,7 +20,7 @@ public class PingCommand extends SlashCommand implements ISlashCommand {
 
 ## Sub Commands
 Adding a Sub Command is just like adding a regular Slash Command. 
-Lets say, we want two separate commands, that look like this:
+Let's say, we want two separate commands, that look like this:
 `/fruits apple`
 `/fruits banana`
 
