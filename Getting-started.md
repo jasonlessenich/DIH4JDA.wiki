@@ -3,12 +3,12 @@
 You will need to add this project as a dependency, as well as [JDA](https://github.com/DV8FromTheWorld/JDA), [Lombok](https://projectlombok.org/)
 and Reflections.
 
-With Maven:
+## Maven
 ```maven
 soonTM
 ```
 
-With Gradle:
+## Gradle
 ```gradle
 dependencies {
     [...]
