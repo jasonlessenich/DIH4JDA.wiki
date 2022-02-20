@@ -16,7 +16,7 @@ and Reflections.
 ```gradle
 plugins {
     id 'java'
-    id 'jitpack'
+    maven { url 'https://jitpack.io' }
 }
 
 dependencies {
