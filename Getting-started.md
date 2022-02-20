@@ -1,6 +1,6 @@
 # Importing the Project
 
-You will need to add this project as a dependency, as well as [JDA](https://github.com/DV8FromTheWorld/JDA), [Lombok](https://projectlombok.org/)
+You will need to add this project as a dependency, as well as [JDA](https://github.com/DV8FromTheWorld/JDA), 
 and Reflections.
 
 ## Maven
