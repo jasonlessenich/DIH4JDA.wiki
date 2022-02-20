@@ -43,7 +43,7 @@ Our Apple Sub Command Class should look like the following:
 public class AppleSubCommand extends SlashSubCommand implements ISlashCommand {
 
     public AppleSubCommand() {
-        this.setSubCommandData(new SubcommandData("apple", "yum"));
+        this.setSubcommandData(new SubcommandData("apple", "yum"));
     }
 
     @Override
@@ -90,8 +90,8 @@ public class FruitsCommand extends SlashCommand {
 public class RedSubCommandGroup extends SlashSubCommandGroup {
 
     public RedSubCommandGroup() {
-        setSubCommandGroupData(new SubcommandGroupData("red", "the fruit's color"));
-        setSubCommandClasses(AppleSubCommand.class, CherrySubCommand.class);
+        setSubcommandGroupData(new SubcommandGroupData("red", "the fruit's color"));
+        setSubcommandClasses(AppleSubCommand.class, CherrySubCommand.class);
     }
 }
 ```
@@ -101,7 +101,7 @@ public class RedSubCommandGroup extends SlashSubCommandGroup {
 public class AppleSubCommand extends SlashSubCommand implements ISlashCommand {
 
     public AppleSubCommand() {
-        setSubCommandData(new SubcommandData("apple", "yum"));
+        setSubcommandData(new SubcommandData("apple", "yum"));
     }
 
     @Override
