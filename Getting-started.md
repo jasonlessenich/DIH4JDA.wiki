@@ -4,7 +4,7 @@ You will need to add this project as a dependency, as well as [JDA](https://gith
 and Reflections.
 
 ## Maven
-```html
+```xml
 <dependency> 
     <groupId>com.dynxsty</groupId> 
     <artifactId>dih4jda</artifactId> 
