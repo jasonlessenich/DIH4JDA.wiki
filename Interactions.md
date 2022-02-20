@@ -9,30 +9,31 @@ Everything about the Command itself, like `CommandData` and `CommandPrivilege[]`
 public class PingCommand extends SlashCommand implements ISlashCommand {
 
     public PingCommand() {
-        setCommandData(new CommandData("ping", "Pong!"));
+        this.setCommandData(Commands.slash("ping", "Pong!"));
+        this.setType(SlashCommandType.GUILD);
     }
 
     @Override
-    public void handleSlash(SlashCommandEvent event) {
+    public void handleSlashCommandInteraction(SlashCommandInteractionEvent event) {
         event.reply("Pong!").queue();
     }
 ```
 
 ## Sub Commands
 Adding a Sub Command is just like adding a regular Slash Command. 
-Let's say, we want two separate commands, that look like this:
+Let's say, we want two separate commands, that look like following:
 `/fruits apple`
 `/fruits banana`
 
-We do that, by defining the main command, `fruits`, and adding the Sub Commands's
+We achieve that by defining the main command, `fruits`, and setting the Subcommands's
 classes.
 
 ```java
 public class FruitsCommand extends SlashCommand {
 
     public FruitsCommand() {
-        setCommandData(new CommandData("fruits", "yum"));
-        setSubCommandClasses(new Class[]{AppleSubCommand.class, BananaSubCommand.class});
+        this.setCommandData(Commands.slash("fruits", "yum"));
+        this.setSubcommandClasses(AppleSubCommand.class, BananaSubCommand.class);
     }
 ```
 
@@ -42,11 +43,11 @@ Our Apple Sub Command Class should look like the following:
 public class AppleSubCommand extends SlashSubCommand implements ISlashCommand {
 
     public AppleSubCommand() {
-        setSubCommandData(new SubcommandData("apple", "yum"));
+        this.setSubCommandData(new SubcommandData("apple", "yum"));
     }
 
     @Override
-    public void handleSlash(SlashCommandEvent event) {
+    public void handleSlashCommandInteraction(SlashCommandInteractionEvent event) {
         event.reply("Apple!").queue();
     }
 }
@@ -78,8 +79,8 @@ Thus, our class should look like this.
 public class FruitsCommand extends SlashCommand {
 
     public FruitsCommand() {
-        setCommandData(new CommandData("fruits", "yum"));
-        setSubCommandGroupClasses(new Class[]{RedSubCommandGroup.class, YellowSubCommandGroup.class});
+        this.setCommandData(new CommandData("fruits", "yum"));
+        this.setSubcommandGroupClasses(RedSubCommandGroup.class, YellowSubCommandGroup.class);
     }
 }
 ```
@@ -90,7 +91,7 @@ public class RedSubCommandGroup extends SlashSubCommandGroup {
 
     public RedSubCommandGroup() {
         setSubCommandGroupData(new SubcommandGroupData("red", "the fruit's color"));
-        setSubCommandClasses(new Class[]{AppleSubCommand.class, CherrySubCommand.class});
+        setSubCommandClasses(AppleSubCommand.class, CherrySubCommand.class);
     }
 }
 ```
@@ -104,7 +105,7 @@ public class AppleSubCommand extends SlashSubCommand implements ISlashCommand {
     }
 
     @Override
-    public void handleSlash(SlashCommandEvent event) {
+    public void handleSlashCommandInteraction(SlashCommandInteractionEvent event) {
         event.reply("Apples are red! (Okay, there are green ones too.)").queue();
     }
 }
