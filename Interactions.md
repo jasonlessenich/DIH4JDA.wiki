@@ -40,7 +40,7 @@ public class FruitsCommand extends SlashCommand {
 Our Apple Sub Command Class should look like the following:
 
 ```java
-public class AppleSubCommand extends SlashSubCommand implements ISlashCommand {
+public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
 
     public AppleSubCommand() {
         this.setSubcommandData(new SubcommandData("apple", "yum"));
@@ -87,7 +87,7 @@ public class FruitsCommand extends SlashCommand {
 
 `/fruits red`
 ```java
-public class RedSubCommandGroup extends SlashSubCommandGroup {
+public class RedSubCommandGroup extends SlashSubcommandGroup {
 
     public RedSubCommandGroup() {
         setSubcommandGroupData(new SubcommandGroupData("red", "the fruit's color"));
@@ -98,7 +98,7 @@ public class RedSubCommandGroup extends SlashSubCommandGroup {
 
 `/fruits red apple`
 ```java
-public class AppleSubCommand extends SlashSubCommand implements ISlashCommand {
+public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
 
     public AppleSubCommand() {
         setSubcommandData(new SubcommandData("apple", "yum"));
