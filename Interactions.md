@@ -19,9 +19,9 @@ public class PingCommand extends SlashCommand implements ISlashCommand {
     }
 ```
 
-## Sub Commands
-Adding a Sub Command is just like adding a regular Slash Command. 
-Let's say, we want two separate commands, that look like following:
+## Subcommands
+Adding a Subcommand is just like adding a regular Slash Command. 
+Let's say, we want two separate commands, that look like the following:
 `/fruits apple`
 `/fruits banana`
 
@@ -53,12 +53,12 @@ public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
 }
 ```
 
-Sub Commands work just like regular Slash commands.  
+Subcommands work just like regular Slash commands.  
 The only difference is, that a Sub Command must implement `SlashSubCommand` instead of `SlashCommand`. 
 
-## Sub Command Groups
+## Subcommand Groups
 
-Sub Command Groups are another possibility of nesting commands.
+Subcommand Groups are another possibility for nesting commands.
 With Sub Command Groups, we could create a command structure like this:
 ```
 fruits
