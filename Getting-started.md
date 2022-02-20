@@ -5,11 +5,20 @@ and Reflections.
 
 ## Maven
 ```maven
-soonTM
+<dependency> 
+    <groupId>com.dynxsty</groupId> 
+    <artifactId>dih4jda</artifactId> 
+    <version>${DIH4JDA_VERSION}</version> 
+</dependency>
 ```
 
 ## Gradle
 ```gradle
+plugins {
+    id 'java'
+    id 'jitpack'
+}
+
 dependencies {
     [...]
     implementation 'com.dynxsty:dih4jda:${DIH4JDA_VERSION}'
