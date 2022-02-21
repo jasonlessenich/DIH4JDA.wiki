@@ -118,4 +118,34 @@ soonTm
 # Context Menu Commands
 
 ## Creating Context Commands
-soonTm
+Creating Context Menu Commands is very similar to Slash Commands. First, you have to define what type of Context Command it is, by either extending `GuildContextCommand` or `GlobalContextCommand`. If the command should be executed upon use, you must implement the `I{contextType}ContextCommand` interface.
+
+### User Context Menus
+```java
+public class PingContextMenu extends GuildContextCommand implements IUserContextCommand {
+
+	public PingContextMenu() {
+		this.setCommandData(Commands.user("Ping"));
+	}
+
+	@Override
+	public void handleUserContextInteraction(UserContextInteractionEvent event) {
+		event.reply("Pong!").queue();
+	}
+}
+```
+
+### Message Context Menus
+```java
+public class PingContextMenu extends GuildContextCommand implements IMessageContextCommand {
+
+	public PingContextMenu() {
+		this.setCommandData(Commands.message("Ping"));
+	}
+
+	@Override
+	public void handleMessageContextInteraction(MessageContextInteractionEvent event) {
+		event.reply("Pong!").queue();
+	}
+}
+```
