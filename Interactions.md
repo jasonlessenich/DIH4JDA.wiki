@@ -113,7 +113,23 @@ public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
 ```
 
 ## Slash Command Privileges
-soonTm
+You can set Slash Command Privileges using the `setCommandPrivileges()` method in the Constructor like this:
+
+```java
+public PingContextMenu() {
+    this.setCommandData(Commands.user("Ping"));
+    this.setCommandPrivileges(CommandPrivilege.enableUser(690871346380537857L));
+}
+```
+However, if you're using Guild Commands, you may need to have a Guild Object. But how do you get that?
+Correct! Just put the Guild object into the Constructor's arguments and you're good to go! 
+
+```java
+public PingContextMenu(Guild guild) {
+    this.setCommandData(Commands.user("Ping"));
+    this.setCommandPrivileges(CommandPrivilege.disableRole(guild.getIdLong()), CommandPrivilege.enableUser(690871346380537857L));
+}
+```
 
 # Context Menu Commands
 
