@@ -117,5 +117,5 @@ soonTm
 
 # Context Menu Commands
 
-## Creating Context Menu Commands
+## Creating Context Commands
 soonTm
