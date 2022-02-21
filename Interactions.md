@@ -1,6 +1,7 @@
 # Slash Commands
 
-## Commands
+## Register Commands
+### Commands
 DIH4JDA makes it quite easy to create Slash Commands.  
 Just let your class extend the `SlashCommand` class and if your command should run code on execution, implement `ISlashCommand`.  
 Everything about the Command itself, like `CommandData` and `CommandPrivilege[]`'s, should be set in the constructor. 
@@ -19,7 +20,7 @@ public class PingCommand extends SlashCommand implements ISlashCommand {
     }
 ```
 
-## Subcommands
+### Subcommands
 Adding a Subcommand is just like adding a regular Slash Command. 
 Let's say, we want two separate commands, that look like the following:
 `/fruits apple`
@@ -56,7 +57,7 @@ public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
 Subcommands work just like regular Slash commands.  
 The only difference is, that a Sub Command must implement `SlashSubCommand` instead of `SlashCommand`. 
 
-## Subcommand Groups
+### Subcommand Groups
 
 Subcommand Groups are another possibility for nesting commands.
 With Sub Command Groups, we could create a command structure like this:
