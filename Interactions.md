@@ -8,11 +8,10 @@ Just let your class extend the `SlashCommand` class and if your command should r
 Everything about the Command itself, like `CommandData` and `CommandPrivilege[]`'s, should be set in the constructor. 
 
 ```java
-public class PingCommand extends SlashCommand implements ISlashCommand {
+public class PingCommand extends GuildSlashCommand implements ISlashCommand {
 
     public PingCommand() {
         this.setCommandData(Commands.slash("ping", "Pong!"));
-        this.setType(SlashCommandType.GUILD);
     }
 
     @Override
@@ -31,7 +30,7 @@ We achieve that by defining the main command, `fruits`, and setting the Subcomma
 classes.
 
 ```java
-public class FruitsCommand extends SlashCommand {
+public class FruitsCommand extends GuildSlashCommand {
 
     public FruitsCommand() {
         this.setCommandData(Commands.slash("fruits", "yum"));
@@ -78,7 +77,7 @@ Thus, our class should look like this.
 
 `/fruits`
 ```java
-public class FruitsCommand extends SlashCommand {
+public class FruitsCommand extends GuildSlashCommand {
 
     public FruitsCommand() {
         this.setCommandData(new CommandData("fruits", "yum"));
