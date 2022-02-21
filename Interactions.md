@@ -1,6 +1,7 @@
 # Slash Commands
 
-## Register Commands
+## Creating Slash Commands
+
 ### Commands
 DIH4JDA makes it quite easy to create Slash Commands.  
 Just let your class extend the `SlashCommand` class and if your command should run code on execution, implement `ISlashCommand`.  
@@ -112,8 +113,10 @@ public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
 }
 ```
 
-## Using Slash Command Privileges
+## Slash Command Privileges
 soonTm
 
 # Context Menu Commands
+
+## Creating Context Menu Commands
 soonTm
