@@ -1,9 +1,5 @@
 # Importing the Project
 
-You will need to add this project as a dependency, as well as [JDA](https://github.com/DV8FromTheWorld/JDA), 
-and Reflections.
-
-## Maven
 ## Maven
 ```xml
 <dependency> 
@@ -23,8 +19,6 @@ plugins {
 dependencies {
     [...]
     implementation 'com.github.DynxstyGIT:DIH4JDA:${DIH4JDA_VERSION}'
-    implementation 'org.reflections:reflections:0.10.2'
-    implementation 'net.dv8tion:JDA:5.0.0-alpha.5'
 }
 ```
 
