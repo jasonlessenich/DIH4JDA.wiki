@@ -110,3 +110,9 @@ public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
     }
 }
 ```
+
+## Using Slash Command Privileges
+soonTm
+
+# Context Menu Commands
+soonTm
