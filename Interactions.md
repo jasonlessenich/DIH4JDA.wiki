@@ -34,14 +34,14 @@ public class FruitsCommand extends GuildSlashCommand {
 
     public FruitsCommand() {
         this.setCommandData(Commands.slash("fruits", "yum"));
-        this.setSubcommandClasses(AppleSubCommand.class, BananaSubCommand.class);
+        this.setSubcommands(AppleSubCommand.class, BananaSubCommand.class);
     }
 ```
 
 Our Apple Sub Command Class should look like the following:
 
 ```java
-public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
+public class AppleSubCommand extends Subcommand implements ISlashCommand {
 
     public AppleSubCommand() {
         this.setSubcommandData(new SubcommandData("apple", "yum"));
@@ -81,28 +81,28 @@ public class FruitsCommand extends GuildSlashCommand {
 
     public FruitsCommand() {
         this.setCommandData(new CommandData("fruits", "yum"));
-        this.setSubcommandGroupClasses(RedSubCommandGroup.class, YellowSubCommandGroup.class);
+        this.setSubcommandGroups(RedSubCommandGroup.class, YellowSubCommandGroup.class);
     }
 }
 ```
 
 `/fruits red`
 ```java
-public class RedSubCommandGroup extends SlashSubcommandGroup {
+public class RedSubCommandGroup extends SubcommandGroup {
 
     public RedSubCommandGroup() {
         setSubcommandGroupData(new SubcommandGroupData("red", "the fruit's color"));
-        setSubcommandClasses(AppleSubCommand.class, CherrySubCommand.class);
+        setSubcommands(AppleSubCommand.class, CherrySubCommand.class);
     }
 }
 ```
 
 `/fruits red apple`
 ```java
-public class AppleSubCommand extends SlashSubcommand implements ISlashCommand {
+public class AppleSubCommand extends Subcommand implements ISlashCommand {
 
     public AppleSubCommand() {
-        setSubcommandData(new SubcommandData("apple", "yum"));
+        this.setSubcommandData(new SubcommandData("apple", "yum"));
     }
 
     @Override
