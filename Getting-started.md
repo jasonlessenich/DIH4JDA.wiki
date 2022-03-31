@@ -12,12 +12,12 @@ Add the [JitPack](https://jitpack.io/) repository to your `pom.xml`
 </repositories>
 ```
 
-Add the dependency (Make sure to replace `${DIH4JDA_VERSION}` with the latest version)
+Add the dependency
 ```xml
 <dependency> 
     <groupId>com.github.DynxstyGIT</groupId> 
     <artifactId>DIH4JDA</artifactId> 
-    <version>${DIH4JDA_VERSION}</version> 
+    <version>1.3</version> 
 </dependency>
 ```
 
@@ -31,11 +31,11 @@ repositories {
 }
 ```
 
-Add the dependency (Make sure to replace `${DIH4JDA_VERSION}` with the latest version)
+Add the dependency
 ```gradle
 dependencies {
     [...]
-    implementation 'com.github.DynxstyGIT:DIH4JDA:${DIH4JDA_VERSION}'
+    implementation 'com.github.DynxstyGIT:DIH4JDA:1.3'
 }
 ```
 
