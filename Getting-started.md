@@ -48,4 +48,4 @@ DIH4JDA dih4JDA = DIH4JDABuilder
         .build();
 ```
 
-Upon calling `.build();`, the bot will register all commands (Classes, that extend the `SlashCommands` class) that are in the given `commandsPackage`.
+Upon calling `.build();`, the bot will register all commands (Classes, that extend the `GuildSlashCommand`/`GlobalSlashCommand` class) that are in the given `commandsPackage`.
