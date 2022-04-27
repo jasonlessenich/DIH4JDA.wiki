@@ -22,9 +22,7 @@ public class PingCommand extends GuildSlashCommand {
 
 ### Subcommands
 Adding a Subcommand is basically the same as adding a regular Slash Command. 
-Let's say, we want two separate commands, that look like the following:
-`/fruits apple`
-`/fruits banana`
+Let's say, we want two separate commands: `/fruits apple` and `/fruits banana`.
 
 We achieve that by defining the main command, `fruits`, and setting the Subcommands's
 classes.
