@@ -161,3 +161,57 @@ public class PingContextMenu extends GuildContextCommand implements MessageConte
 	}
 }
 ```
+
+## Auto Complete
+To enable the Auto Complete handling, all that needs to be done is to implement the `AutoCompleteHandler` interface and set `enableAutoCompleteHandling()` in any executable command's constructor.
+
+```java
+public class PingCommand extends GuildSlashCommand implements AutoCompleteHandler {
+
+ public PingCommand() {
+     setCommandData(Commands.slash("ping", "Ping someone").addOption(OptionType.STRING, "user-id", "The user's id"));
+     enableAutoCompleteHandling();
+ }
+
+[...]
+```
+
+This will execute this class's overridden `handleAutoComplete` method each time the `CommandAutoCompleteInteractionEvent` is fired for the corresponding command.
+
+## Interaction Handler
+The Interaction Handlers work basically like the Auto Complete Handler. All that needs to be done is implement the desired interface (ButtonHandler, SelectMenuHandler or ModalHandler) and set the ids that should be handled in the constructor.
+
+```java
+public class TestCommand extends GuildSlashCommand implements SlashCommand, ButtonHandler {
+
+     public TestCommand(Guild guild) {
+         setCommandData(Commands.slash("test", "test description"));
+         handleButtonIds("test-button");
+     }
+ 
+    @Override
+    public void handleSlashCommand(SlashCommandInteractionEvent event) {
+ 		event.reply("test")
+ 				.addActionRow(
+ 						Button.secondary(ComponentIdBuilder.build("test-button", 1), "Click me!"),
+ 						Button.secondary(ComponentIdBuilder.build("test-button", 2), "NO! Click me!")
+ 				).queue();
+    }
+
+     @Override
+     public void handleButton(ButtonInteractionEvent event, Button button) {
+ 		String[] id = ComponentIdBuilder.split(button.getId());
+ 		String content = "";
+ 		switch (id[1]) {
+ 			case "1": content = "Thanks for not clicking the other button! :)"; break;
+ 			case "2": content = "Phew, thanks for clicking me..."; break;
+         }
+ 		event.reply(content).queue();
+    }
+ }
+```
+
+As seen in the example above, this will handle all set identifiers in the `handle[...]` method.
+It is recommended to use the `ComponentIdBuilder#build` method for consistent component-id building.
+
+
