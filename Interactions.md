@@ -192,22 +192,22 @@ public class TestCommand extends GuildSlashCommand implements ButtonHandler {
  
     @Override
     public void handleSlashCommand(SlashCommandInteractionEvent event) {
- 		event.reply("test")
- 				.addActionRow(
- 						Button.secondary(ComponentIdBuilder.build("test-button", 1), "Click me!"),
- 						Button.secondary(ComponentIdBuilder.build("test-button", 2), "NO! Click me!")
- 				).queue();
+        event.reply("test")
+            .addActionRow(
+ 	        Button.secondary(ComponentIdBuilder.build("test-button", 1), "Click me!"),
+ 		Button.secondary(ComponentIdBuilder.build("test-button", 2), "NO! Click me!")
+            ).queue();
     }
 
      @Override
      public void handleButton(ButtonInteractionEvent event, Button button) {
- 		String[] id = ComponentIdBuilder.split(button.getId());
- 		String content = "";
- 		switch (id[1]) {
- 			case "1": content = "Thanks for not clicking the other button! :)"; break;
- 			case "2": content = "Phew, thanks for clicking me..."; break;
+         String[] id = ComponentIdBuilder.split(button.getId());
+ 	 String content = "";
+ 	 switch (id[1]) {
+ 	     case "1": content = "Thanks for not clicking the other button! :)"; break;
+ 	     case "2": content = "Phew, thanks for clicking me..."; break;
          }
- 		event.reply(content).queue();
+ 	 event.reply(content).queue();
     }
  }
 ```
