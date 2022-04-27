@@ -1,7 +1,5 @@
 # Slash Commands
 
-## Creating Slash Commands
-
 ### Commands
 DIH4JDA makes it quite easy to create Slash Commands.  
 Just let your class extend the `SlashCommand` class, and you're basically ready to go.
