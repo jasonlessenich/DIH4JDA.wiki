@@ -183,7 +183,7 @@ This will execute this class's overridden `handleAutoComplete` method each time 
 The Interaction Handlers work basically like the Auto Complete Handler. All that needs to be done is implement the desired interface (ButtonHandler, SelectMenuHandler or ModalHandler) and set the ids that should be handled in the constructor.
 
 ```java
-public class TestCommand extends GuildSlashCommand implements SlashCommand, ButtonHandler {
+public class TestCommand extends GuildSlashCommand implements ButtonHandler {
 
      public TestCommand(Guild guild) {
          setCommandData(Commands.slash("test", "test description"));
