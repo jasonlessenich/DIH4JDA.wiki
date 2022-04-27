@@ -1,6 +1,6 @@
 # Slash Commands
 
-### Commands
+## Commands
 DIH4JDA makes it quite easy to create Slash Commands.  
 Just let your class extend the `SlashCommand` class, and you're basically ready to go.
 Everything about the Command itself, like the `CommandData` and `CommandPrivilege`s, must be set in the constructor. 
