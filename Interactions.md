@@ -121,7 +121,7 @@ However, if you're using Guild Commands, you may need to have a Guild Object. Bu
 Correct! Just put the Guild object into the Constructor's arguments, and you're good to go! 
 
 ```java
-public PingCommand(Guild guild) {
+public PingCommand() {
     setCommandData(Commands.slash("ping", "Pong!"));
     setCommandPrivileges(CommandPrivilege.disableRole(guild.getIdLong()), CommandPrivilege.enableUser(690871346380537857L));
 }
