@@ -1,4 +1,4 @@
-# Importing the Project
+# Installation
 
 ## Maven
 
@@ -39,7 +39,7 @@ dependencies {
 }
 ```
 
-# Creating a new DIH4JDA instance
+# Getting started with DIH4JDA
 Creating a new DIH4JDA instance is as easy as it should be.
 ```java
 DIH4JDA dih4JDA = DIH4JDABuilder
