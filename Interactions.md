@@ -169,7 +169,8 @@ To enable the Auto Complete handling, all that needs to be done is to implement 
 public class PingCommand extends GuildSlashCommand implements AutoCompleteHandler {
 
  public PingCommand() {
-     setCommandData(Commands.slash("ping", "Ping someone").addOption(OptionType.STRING, "user-id", "The user's id"));
+     setCommandData(Commands.slash("ping", "Ping someone")
+        .addOption(OptionType.STRING, "user-id", "The user's id"));
      enableAutoCompleteHandling();
  }
 
