@@ -162,7 +162,7 @@ public class PingContextMenu extends GuildContextCommand implements MessageConte
 }
 ```
 
-## Auto Complete
+# Auto Complete
 To enable the Auto Complete handling, all that needs to be done is to implement the `AutoCompleteHandler` interface and set `enableAutoCompleteHandling()` in any executable command's constructor.
 
 ```java
@@ -179,7 +179,7 @@ public class PingCommand extends GuildSlashCommand implements AutoCompleteHandle
 
 This will execute this class's overridden `handleAutoComplete` method each time the `CommandAutoCompleteInteractionEvent` is fired for the corresponding command.
 
-## Interaction Handler
+# Interaction Handlers
 The Interaction Handlers work basically like the Auto Complete Handler. All that needs to be done is implement the desired interface (ButtonHandler, SelectMenuHandler or ModalHandler) and set the ids that should be handled in the constructor.
 
 ```java
