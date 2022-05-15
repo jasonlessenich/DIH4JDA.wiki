@@ -3,13 +3,13 @@
 ## Commands
 DIH4JDA makes it quite easy to create Slash Commands.  
 Just let your class extend the `SlashCommand` class, and you're basically ready to go.
-Everything about the Command itself, like the `CommandData` and `CommandPrivilege`s, must be set in the constructor. 
+Everything about the Command itself, like the `CommandData`, must be set in the constructor. 
 
 ```java
 public class PingCommand extends SlashCommand {
 
     public PingCommand() {
-        setType(ExecutableCommand.Type.GUILD);
+        setType(ExecutableCommand.Type.GUILD); // optional, a default can be set using DIH4JDABuilder#setDefaultCommandType
         setCommandData(Commands.slash("ping", "Pong!"));
     }
 
