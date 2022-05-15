@@ -6,14 +6,15 @@ Just let your class extend the `SlashCommand` class, and you're basically ready 
 Everything about the Command itself, like the `CommandData` and `CommandPrivilege`s, must be set in the constructor. 
 
 ```java
-public class PingCommand extends GuildSlashCommand {
+public class PingCommand extends SlashCommand {
 
     public PingCommand() {
+        setType(ExecutableCommand.Type.GUILD);
         setCommandData(Commands.slash("ping", "Pong!"));
     }
 
     @Override
-    public void handleSlashCommand(SlashCommandInteractionEvent event) {
+    public void execute(SlashCommandInteractionEvent event) {
         event.reply("Pong!").queue();
     }
 ```
@@ -26,7 +27,7 @@ We achieve that by defining the main command, `fruits`, and setting the Subcomma
 classes.
 
 ```java
-public class FruitsCommand extends GuildSlashCommand {
+public class FruitsCommand extends SlashCommand {
 
     public FruitsCommand() {
         setCommandData(Commands.slash("fruits", "yum"));
@@ -37,14 +38,14 @@ public class FruitsCommand extends GuildSlashCommand {
 Our Apple Sub Command Class should look like the following:
 
 ```java
-public class AppleSubCommand extends Subcommand {
+public class AppleSubCommand extends SlashCommand.Subcommand {
 
     public AppleSubCommand() {
         setSubcommandData(new SubcommandData("apple", "yum"));
     }
 
     @Override
-    public void handleSlashCommand(SlashCommandInteractionEvent event) {
+    public void execute(SlashCommandInteractionEvent event) {
         event.reply("Apple!").queue();
     }
 }
@@ -73,7 +74,7 @@ Thus, our class should look like this.
 
 `/fruits`
 ```java
-public class FruitsCommand extends GuildSlashCommand {
+public class FruitsCommand extends SlashCommand {
 
     public FruitsCommand() {
         setCommandData(Commands.slash("fruits", "yum"));
@@ -84,7 +85,7 @@ public class FruitsCommand extends GuildSlashCommand {
 
 `/fruits red`
 ```java
-public class RedSubCommandGroup extends SubcommandGroup {
+public class RedSubCommandGroup extends SlashCommand.SubcommandGroup {
 
     public RedSubCommandGroup() {
         setSubcommandGroupData(new SubcommandGroupData("red", "the fruit's color"));
@@ -95,35 +96,16 @@ public class RedSubCommandGroup extends SubcommandGroup {
 
 `/fruits red apple`
 ```java
-public class AppleSubCommand extends Subcommand {
+public class AppleSubCommand extends SlashCommand.Subcommand {
 
     public AppleSubCommand() {
         setSubcommandData(new SubcommandData("apple", "yum"));
     }
 
     @Override
-    public void handleSlashCommand(SlashCommandInteractionEvent event) {
+    public void execute(SlashCommandInteractionEvent event) {
         event.reply("Apples are red!").queue();
     }
-}
-```
-
-## Slash Command Privileges
-You can set Slash Command Privileges using the `setCommandPrivileges()` method in the Constructor like this:
-
-```java
-public PingCommand() {
-    setCommandData(Commands.slash("ping", "Pong!"));
-    setCommandPrivileges(CommandPrivilege.enableUser(690871346380537857L));
-}
-```
-However, if you're using Guild Commands, you may need to have a Guild Object. But how do you get that?
-Correct! Just put the Guild object into the Constructor's arguments, and you're good to go! 
-
-```java
-public PingCommand() {
-    setCommandData(Commands.slash("ping", "Pong!"));
-    setCommandPrivileges(CommandPrivilege.disableRole(guild.getIdLong()), CommandPrivilege.enableUser(690871346380537857L));
 }
 ```
 
@@ -134,14 +116,14 @@ Creating Context Menu Commands are very similar to Slash Commands. First, you ha
 
 ### User Context Menus
 ```java
-public class PingContextMenu extends GuildContextCommand implements UserContextCommand {
+public class PingContextMenu extends ContextCommand.User {
 
 	public PingContextMenu() {
 	    setCommandData(Commands.user("Ping"));
 	}
 
 	@Override
-	public void handleUserContextInteraction(UserContextInteractionEvent event) {
+	public void execute(UserContextInteractionEvent event) {
 	    event.reply("Pong!").queue();
 	}
 }
@@ -149,14 +131,14 @@ public class PingContextMenu extends GuildContextCommand implements UserContextC
 
 ### Message Context Menus
 ```java
-public class PingContextMenu extends GuildContextCommand implements MessageContextCommand {
+public class PingContextMenu extends ContextCommand.Message {
 
 	public PingContextMenu() {
 	    setCommandData(Commands.message("Ping"));
 	}
 
 	@Override
-	public void handleMessageContextInteraction(MessageContextInteractionEvent event) {
+	public void execute(MessageContextInteractionEvent event) {
 	    event.reply("Pong!").queue();
 	}
 }
@@ -166,7 +148,7 @@ public class PingContextMenu extends GuildContextCommand implements MessageConte
 To enable the Auto Complete handling, all that needs to be done is to implement the `AutoCompleteHandler` interface and set `enableAutoCompleteHandling()` in any executable command's constructor.
 
 ```java
-public class PingCommand extends GuildSlashCommand implements AutoCompleteHandler {
+public class PingCommand extends SlashCommand implements AutoCompleteHandler {
 
  public PingCommand() {
      setCommandData(Commands.slash("ping", "Ping someone")
@@ -180,18 +162,40 @@ public class PingCommand extends GuildSlashCommand implements AutoCompleteHandle
 This will execute this class's overridden `handleAutoComplete` method each time the `CommandAutoCompleteInteractionEvent` is fired for the corresponding command.
 
 # Interaction Handlers
-The Interaction Handlers work basically like the Auto Complete Handler. All that needs to be done is implement the desired interface (ButtonHandler, SelectMenuHandler or ModalHandler) and set the ids that should be handled in the constructor.
+The Interaction Handlers work basically like the AutoComplete Handler. All that needs to be done is to extend the `ComponentHandler` class and set the Ids that should be handled in the constructor.
 
 ```java
-public class TestCommand extends GuildSlashCommand implements ButtonHandler {
+public class TestHandler extends ComponentHandler {
 
-     public TestCommand(Guild guild) {
+     public TestHandler() {
+         handleButtonIds("test-button");
+     }
+ 
+     @Override
+     public void handleButton(ButtonInteractionEvent event, Button button) {
+         String[] id = ComponentIdBuilder.split(button.getId());
+ 	 String content = "";
+ 	 switch (id[1]) {
+ 	     case "1": content = "Thanks for not clicking the other button! :)"; break;
+ 	     case "2": content = "Phew, thanks for clicking me..."; break;
+         }
+ 	 event.reply(content).queue();
+    }
+ }
+```
+
+Or combine that with a Slash Command: (`SlashCommand` extends the `ComponentHandler` class)
+
+```java
+public class TestCommand extends SlashCommand {
+
+     public TestCommand() {
          setCommandData(Commands.slash("test", "test description"));
          handleButtonIds("test-button");
      }
  
     @Override
-    public void handleSlashCommand(SlashCommandInteractionEvent event) {
+    public void execute(SlashCommandInteractionEvent event) {
         event.reply("test")
             .addActionRow(
  	        Button.secondary(ComponentIdBuilder.build("test-button", 1), "Click me!"),
