@@ -112,13 +112,14 @@ public class AppleSubCommand extends SlashCommand.Subcommand {
 # Context Menu Commands
 
 ## Creating Context Commands
-Creating Context Menu Commands are very similar to Slash Commands. First, you have to define what type of Context Command it is, by either extending `GuildContextCommand` or `GlobalContextCommand`. If the command should be executed upon use, you must implement the `I{contextType}ContextCommand` interface.
+The process of creating Context Menu Commands is very similar to Slash Commands. First, you have to define what type of Context Command it is, by either extending `ContextCommand.User` or `ContextCommand.Message`. 
 
 ### User Context Menus
 ```java
 public class PingContextMenu extends ContextCommand.User {
 
 	public PingContextMenu() {
+            setType(ExecutableCommand.Type.GUILD); // optional, a default can be set using DIH4JDABuilder#setDefaultCommandType
 	    setCommandData(Commands.user("Ping"));
 	}
 
