@@ -17,7 +17,7 @@ Add the dependency
 <dependency> 
     <groupId>com.github.DynxstyGIT</groupId> 
     <artifactId>DIH4JDA</artifactId> 
-    <version>1.3</version> 
+    <version>1.5.3</version> 
 </dependency>
 ```
 
@@ -35,7 +35,7 @@ Add the dependency
 ```gradle
 dependencies {
     [...]
-    implementation 'com.github.DynxstyGIT:DIH4JDA:1.3'
+    implementation 'com.github.DynxstyGIT:DIH4JDA:1.5.3'
 }
 ```
 
@@ -48,4 +48,4 @@ DIH4JDA dih4JDA = DIH4JDABuilder
         .build();
 ```
 
-Upon calling `.build();`, the bot will register all commands (Classes, that extend the `GuildSlashCommand`/`GlobalSlashCommand` class) that are in the given `commandsPackage`.
+Upon calling `.build();`, the bot will register all commands (Classes, that extend the `SlashCommand`/ `ContextCommand` class) that are in the given `commandsPackage`.
