@@ -52,7 +52,7 @@ public class AppleSubCommand extends SlashCommand.Subcommand {
 ```
 
 TLDR; Subcommands work just like regular Slash commands.  
-The only difference is, that a Subcommand must extend `Subcommand` instead of `SlashCommand`. 
+The only difference is, that a Subcommand must extend `SlashCommand.Subcommand` instead of `SlashCommand`. 
 
 ### Subcommand Groups
 
@@ -68,7 +68,7 @@ fruits
     └── pineapple
 ```
 
-Where `fruits` would be the main Slash Command, the different colors, `red` and `yellow` the Sub Command Groups and the actual fruits, `apple`, `cherry`, `banana` & `pineapple` the Sub Commands.
+Where `fruits` would be the main Slash Command, the different colors, `red` and `yellow` the Subcommand Groups and the actual fruits, `apple`, `cherry`, `banana` & `pineapple` the Subcommands.
 
 Thus, our class should look like this.
 
