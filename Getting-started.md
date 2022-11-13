@@ -50,7 +50,7 @@ dih4jda.addContextMenus(new PingUserContext(), new HelloWorldMessageContext());
 
 ## Automatic Command Registration
 
-Alternatively, you can specify a package on the `DIH4JDABuilder` instance which will be scanned for all classes that extend one of the following classes: 
+Alternatively, you can specify packages on the `DIH4JDABuilder` instance which will be scanned for all classes that extend one of the following classes: 
 
 - `SlashCommand`
 - `ContextCommand.User`
@@ -59,8 +59,8 @@ Alternatively, you can specify a package on the `DIH4JDABuilder` instance which 
 ```java
 DIH4JDA dih4jda = DIH4JDABuilder
         .setJDA(jda) // Your JDA instance
-        .setCommandPackages("xyz.dynxsty.bot.commands") // OPTIONAL: The package that contains all your commands
+        .setCommandPackages("xyz.dynxsty.bot.commands") // OPTIONAL: The package(s) that contains all your commands
         .build();
 ```
 
-Upon calling `.build();`, the bot will register all commands that are in the specified package.
+Upon calling `.build();`, the bot will register all commands that are in the specified package(s).
