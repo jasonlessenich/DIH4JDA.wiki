@@ -192,7 +192,17 @@ public class PingCommand implements ButtonHandler {
 After that, you need to bind your chosen button-id (in this case `test-button`) to the specific class.
 This is done on the DIH4JDA instance:
 
+```java
+DIH4JDA dih4jda = DIH4JDABuilder
+        .setJDA(jda) // Your JDA instance
+        .build();
+dih4jda.addButtonMappings(
+	IdMapping.of(new PingCommand(), "test-button", "another-id"),
+        IdMapping.of(new TestCommand(), "test")
+);
+```
 
+The same works for `StringSelectMenu`s, `EntitySelectMenu`s & `Modal`s!
 
 It is recommended to use the `ComponentIdBuilder#build` method for consistent component-id building.
 
