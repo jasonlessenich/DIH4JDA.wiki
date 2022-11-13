@@ -152,13 +152,13 @@ public class PingCommand extends SlashCommand implements AutoCompleteHandler {
 
 This will execute this class's overridden `handleAutoComplete` method each time the `CommandAutoCompleteInteractionEvent` is fired for the corresponding command.
 
-# Interaction Handlers
+# Interaction / Component Handlers
 The so-called interaction handlers work basically just like the AutoCompleteHandler. All that needs to be done is to extend the one of the interaction handlers: 
 
 - `ButtonHandler`
 - `StringSelectMenuHandler`
 - `EntitySelectMenuHandler`
-- `ModalHandler` (not an interaction by definition, but it works the same way)
+- `ModalHandler` (not a component by definition, but it works the same way)
 
 ```java
 public class PingCommand implements ButtonHandler {
