@@ -204,6 +204,6 @@ dih4jda.addButtonMappings(
 
 The same works for [StringSelectMenu](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/StringSelectMenuHandler.html)s, [EntitySelectMenu](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/EntitySelectMenuHandler.html)s & [Modal](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/ModalHandler.html)s!
 
-It is recommended to use the [ComponentIdBuilder#build](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/ComponentIdBuilder.html) method for consistent component-id building.
+It is recommended to use the [ComponentIdBuilder#build](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/ComponentIdBuilder.html#build(java.lang.String,java.lang.Object...)) method for consistent component-id building.
 
 
