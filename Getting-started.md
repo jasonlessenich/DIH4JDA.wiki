@@ -1,51 +1,66 @@
 # Installation
 
+## Installation
+
+This version of DIH4JDA **must** be used with the following version of JDA: [`net.dv8tion:JDA:5.0.0-alpha.22`](https://github.com/DV8FromTheWorld/JDA/releases)
+
+DIH4JDA itself is distributed through [Maven Central](https://central.sonatype.dev/search?q=dih4jda&sort=name&namespace=xyz.dynxsty):
+
 ## Maven
 
-Add the [JitPack](https://jitpack.io/) repository to your `pom.xml`
 ```xml
-<repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
-</repositories>
-```
-
-Add the dependency
-```xml
-<dependency> 
-    <groupId>com.github.DynxstyGIT</groupId> 
-    <artifactId>DIH4JDA</artifactId> 
-    <version>1.5.3</version> 
+<dependency>
+  <groupId>xyz.dynxsty</groupId>
+  <artifactId>dih4jda</artifactId>
+  <version>1.6</version>
 </dependency>
 ```
 
 ## Gradle
 
-Add the [JitPack](https://jitpack.io/) repository to your `build.gradle`
-```gradle
-repositories { 
-    [...]
-    maven { url 'https://jitpack.io' } 
-}
-```
-
-Add the dependency
 ```gradle
 dependencies {
     [...]
-    implementation 'com.github.DynxstyGIT:DIH4JDA:1.5.3'
+    implementation("xyz.dynxsty:dih4jda:1.6")
 }
 ```
 
-# Getting started with DIH4JDA
-Creating a new DIH4JDA instance is as easy as it should be.
+# Getting Started
+
+Creating a new DIH4JDA instance is fairly easy:
 ```java
-DIH4JDA dih4JDA = DIH4JDABuilder
+DIH4JDA dih4jda = DIH4JDABuilder
         .setJDA(jda) // Your JDA instance
-        .setCommandsPackage("com.dynxsty.superawesomebot.commands") // The main package where all your commands are in.
         .build();
 ```
 
-Upon calling `.build();`, the bot will register all commands (Classes, that extend the `SlashCommand`/ `ContextCommand` class) that are in the given `commandsPackage`.
+Now, you get to decide how you want your commands to be registered:
+
+## Manual Command Registration
+
+To manually register commands, use the following methods, **AFTER** you've `.build();` your DIH4JDA instance, like that:
+
+```java
+DIH4JDA dih4jda = DIH4JDABuilder
+        .setJDA(jda) // Your JDA instance
+        .build();
+dih4jda.addSlashCommands(new PingCommand(), new HelloWorldCommand());
+dih4jda.addContextMenus(new PingUserContext(), new HelloWorldMessageContext());
+```
+
+## Automatic Command Registration
+
+Alternatively, you can specify a package on the `DIH4JDABuilder` instance which will be scanned for all classes that extend one of the following classes: 
+
+- `SlashCommand`
+- `ContextCommand.User`
+- `ContextCommand.Message`
+
+```java
+DIH4JDA dih4jda = DIH4JDABuilder
+        .setJDA(jda) // Your JDA instance
+        .setCommandPackages("xyz.dynxsty.bot.commands") // OPTIONAL: The package that contains all your commands
+        .build();
+```
+
+Upon calling `.build();`, the bot will register all commands that are in the specified package.
