@@ -155,10 +155,10 @@ This will execute this class's overridden `handleAutoComplete` method each time 
 # Interaction / Component Handlers
 The so-called interaction handlers work basically just like the AutoCompleteHandler. All that needs to be done is to extend the one of the interaction handlers: 
 
-- [ButtonHandler](https://javadoc.io/static/xyz.dynxsty/dih4jda/1.6-alpha.1/xyz/dynxsty/dih4jda/interactions/components/ButtonHandler.html)
-- [StringSelectMenuHandler](https://javadoc.io/static/xyz.dynxsty/dih4jda/1.6-alpha.1/xyz/dynxsty/dih4jda/interactions/components/StringSelectMenuHandler.html)
-- [EntitySelectMenuHandler](https://javadoc.io/static/xyz.dynxsty/dih4jda/1.6-alpha.1/xyz/dynxsty/dih4jda/interactions/components/EntitySelectMenuHandler.html)
-- [ModalHandler](https://javadoc.io/static/xyz.dynxsty/dih4jda/1.6-alpha.1/xyz/dynxsty/dih4jda/interactions/components/ModalHandler.html) (not a component by definition, but it works the same way)
+- [ButtonHandler](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/ButtonHandler.html)
+- [StringSelectMenuHandler](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/StringSelectMenuHandler.html)
+- [EntitySelectMenuHandler](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/EntitySelectMenuHandler.html)
+- [ModalHandler](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/ModalHandler.html) (not a component by definition, but it works the same way)
 
 ```java
 public class PingCommand implements ButtonHandler {
@@ -202,8 +202,8 @@ dih4jda.addButtonMappings(
 );
 ```
 
-The same works for [StringSelectMenu](https://javadoc.io/static/xyz.dynxsty/dih4jda/1.6-alpha.1/xyz/dynxsty/dih4jda/interactions/components/StringSelectMenuHandler.html)s, [EntitySelectMenu](https://javadoc.io/static/xyz.dynxsty/dih4jda/1.6-alpha.1/xyz/dynxsty/dih4jda/interactions/components/EntitySelectMenuHandler.html)s & [Modal](https://javadoc.io/static/xyz.dynxsty/dih4jda/1.6-alpha.1/xyz/dynxsty/dih4jda/interactions/components/ModalHandler.html)s!
+The same works for [StringSelectMenu](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/StringSelectMenuHandler.html)s, [EntitySelectMenu](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/EntitySelectMenuHandler.html)s & [Modal](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/components/ModalHandler.html)s!
 
-It is recommended to use the `ComponentIdBuilder#build` method for consistent component-id building.
+It is recommended to use the [ComponentIdBuilder#build](https://javadoc.io/doc/xyz.dynxsty/dih4jda/latest/xyz/dynxsty/dih4jda/interactions/ComponentIdBuilder.html) method for consistent component-id building.
 
 
