@@ -1,1 +1,1 @@
-###### This wiki is based on DIH4JDA `v1.5.3`
+###### This wiki is based on DIH4JDA `v1.6`
