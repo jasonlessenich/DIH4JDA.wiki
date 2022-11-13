@@ -1,7 +1,5 @@
 # Installation
 
-## Installation
-
 This version of DIH4JDA **must** be used with the following version of JDA: [`net.dv8tion:JDA:5.0.0-alpha.22`](https://github.com/DV8FromTheWorld/JDA/releases)
 
 DIH4JDA itself is distributed through [Maven Central](https://central.sonatype.dev/search?q=dih4jda&sort=name&namespace=xyz.dynxsty):
